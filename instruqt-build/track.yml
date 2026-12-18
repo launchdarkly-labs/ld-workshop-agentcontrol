@@ -12,8 +12,8 @@ description: AgentControl lets you treat prompts, models, and targeting as runti
   monitored — and you've done it without touching deployment.
 icon: https://launchdarkly.com/favicon-dark-mode.png
 tags:
-- bedrock
 - ai
+- bedrock
 - ai-configs
 owner: launchdarkly
 developers:
@@ -35,5 +35,5 @@ lab_config:
   hideStopButton: false
   default_layout: AssignmentRight
   default_layout_sidebar_size: 25
-checksum: "7303579173670177995"
+checksum: "18426802458186682614"
 enhanced_loading: false

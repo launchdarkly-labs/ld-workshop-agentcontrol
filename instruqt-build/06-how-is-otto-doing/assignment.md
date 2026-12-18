@@ -50,9 +50,9 @@ You should see a populated dashboard: four summary charts across the top and a p
 
 The dashboard breaks Otto's performance down by variation. Compare **Otto (Born)** to **Otto (Premium)**:
 
-- **Requests**: how many times each variation was served. Born is busier because most simulated shoppers were free-tier (roughly 80/20).
+- **Requests**: how many times each variation was served. Born is busier because most simulated shoppers were free-tier (roughly 70/30).
 - **Satisfaction rating**: the share of thumbs-up ratings. Both variations score well, but Premium scores noticeably better. That's not magic — it's the model. The traffic generator weighted positive feedback higher for Sonnet.
-- **Cost**: the **Total input cost** and **Total output cost** charts, and the cost columns in the table, are computed from each variation's token counts and the per-token price on its model config (**Library → Models**). Premium's average cost per request is several times Born's.
+- **Cost**: the **Total input cost** and **Total output cost** charts, and the cost columns in the table, are computed from each variation's token counts and the per-token price on its model config (**Library → Models**). A model config with no price set reads **$0.00**, so don't be surprised if one or both variations show that here. Where both are priced, Premium's average cost per request is several times Born's.
 - **More charts**: click the **3 selected** menu next to the time range to add **Tokens**, **Time to first token**, **Error rate** and **Request duration**, then **Apply**. Premium (Sonnet) writes longer answers, so its output tokens and request duration run higher than Born (Haiku).
 
 Below the charts, **Group by context** switches the table from per-variation to per-context-kind, and **Export data as CSV** gives you the raw numbers. The **LLM traces** panel at the bottom stays empty in this workshop; it fills in when the observability plugin is installed alongside the AI SDK.
