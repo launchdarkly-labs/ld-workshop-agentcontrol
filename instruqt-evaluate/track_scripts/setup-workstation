@@ -109,3 +109,9 @@ python3 "${REPO}/terraform/challenge-01/patch-server.py"
 # we do a full stop/start.
 service togglewear stop
 service togglewear start
+
+# Seed Otto's Monitoring tab the way Build ch06 does (tokens, latency,
+# thumbs up/down), so the Satisfaction chart isn't empty in this track.
+# Runs in the background and never fails the setup.
+nohup "${REPO}/app/.venv/bin/python" "${REPO}/traffic-generator/generate_traffic.py" \
+    > /var/log/togglewear-seed-traffic.log 2>&1 &

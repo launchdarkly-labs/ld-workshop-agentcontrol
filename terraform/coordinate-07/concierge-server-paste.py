@@ -16,6 +16,7 @@
             "turn": turn, "turn_limit": TURN_LIMIT,
         })
     graph_tracker = graph.create_tracker()
+    graph_started = time.monotonic()
 
     def call_node(node, user_text: str) -> dict:
         """Run one graph node: evaluate its agent Config, call its model on Bedrock.
@@ -80,6 +81,9 @@
         assistant_text = rewrite["text"]
         model_id = rewrite["model_id"]
         tracker = rewrite["tracker"]  # the Evaluate-era judge blocks below record against this
+        # Graph-level metrics: which nodes ran, and how long the whole run took.
+        graph_tracker.track_path([toggle.get_key(), specialist.get_key(), rewriter.get_key()])
+        graph_tracker.track_duration(int((time.monotonic() - graph_started) * 1000))
         graph_tracker.track_invocation_success()
     except ClientError as e:
         graph_tracker.track_invocation_failure()

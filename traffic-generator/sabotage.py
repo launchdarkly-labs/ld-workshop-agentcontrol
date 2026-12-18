@@ -15,12 +15,13 @@ Each iteration:
      ld_client.track() without an eval first wouldn't attribute the
      event to a variation at all.
   3. If the eval served the Nova-Pro Formal variation, emits a 0.0
-     brand-voice-score. If it served any other variation, skips so
-     the control's score stays clean.
+     brand-voice-score. If it served any other variation, emits a
+     healthy 0.9 so the control arm has samples to compare against.
+     The metric's range is 0.0-1.0.
 
 So N controls the iteration count; the actual emitted-event count
 depends on the rollout's current allocation (e.g., 10% Formal -> ~N/10
-sabotage hits).
+sabotage hits; the rest are control events).
 
 Usage:
     sabotage.py [N]
@@ -46,6 +47,7 @@ from ldclient import Context, LDClient  # noqa: E402
 from ldclient.config import Config as LDConfig  # noqa: E402
 
 OTTO_CONFIG_KEY = "otto-assistant"
+CONTROL_SCORE = 0.9  # healthy on-brand score for the control arm (metric range 0.0-1.0)
 FORMAL_MODEL_NAME = "nova-pro"  # substring of the Formal variation's model id (e.g. amazon.nova-pro-v1:0)
 
 
@@ -62,7 +64,7 @@ def main() -> int:
         print("WARN: LD client did not initialize", file=sys.stderr)
     ai_client = LDAIClient(ld_client)
 
-    print(f"Sabotage: evaluating {n} contexts; emitting 0.0 only when Formal is served...")
+    print(f"Sabotage: evaluating {n} contexts; emitting 0.0 when Formal is served, {CONTROL_SCORE} otherwise...")
     hits = 0
     for i in range(n):
         ctx = Context.builder(f"sabotage-{uuid4().hex[:8]}").set("tier", "free").build()
@@ -73,7 +75,7 @@ def main() -> int:
             ld_client.track("otto-brand-voice-score", ctx, None, 0.0)
             hits += 1
         else:
-            ld_client.track("otto-brand-voice-score", ctx, None, 9.0)
+            ld_client.track("otto-brand-voice-score", ctx, None, CONTROL_SCORE)
 
         if (i + 1) % 50 == 0:
             print(f"  {i + 1}/{n} (hits: {hits})")

@@ -56,7 +56,7 @@ Three things worth knowing before you paste:
 
 - **Snippets are already expanded.** `agent.instructions` for the Curator starts with the full catalog text, not `{{snippet.product-catalog#1}}`.
 - **So is everything else in double braces.** The SDK renders an agent task as a Mustache template with no variables, so a `{{placeholder}}` of your own comes back as an empty string. Per-request data (the customer's question, the specialist's draft) goes in the user turn; that's what the paste does for the rewriter.
-- **Every node's tracker is tagged with the graph key.** `agent.create_tracker()` records tokens, latency and success for that node, and the events carry `graphKey: concierge`, so Monitoring can roll the whole team up as one system. `graph.create_tracker()` records one success or failure per request for the graph itself.
+- **Every node's tracker is tagged with the graph key.** `agent.create_tracker()` records tokens, latency and success for that node, and the events carry `graphKey: concierge`, so Monitoring can roll the whole team up as one system. `graph.create_tracker()` records the graph-level numbers for one request: success or failure, the path of nodes that ran, and the total duration.
 
 # Replace the Otto block
 
@@ -93,6 +93,7 @@ Open the [Code Editor](#tab-2) tab and open `app/server.py`.
             "turn": turn, "turn_limit": TURN_LIMIT,
         })
     graph_tracker = graph.create_tracker()
+    graph_started = time.monotonic()
 
     def call_node(node, user_text: str) -> dict:
         """Run one graph node: evaluate its agent Config, call its model on Bedrock.
@@ -157,6 +158,9 @@ Open the [Code Editor](#tab-2) tab and open `app/server.py`.
         assistant_text = rewrite["text"]
         model_id = rewrite["model_id"]
         tracker = rewrite["tracker"]  # the Evaluate-era judge blocks below record against this
+        # Graph-level metrics: which nodes ran, and how long the whole run took.
+        graph_tracker.track_path([toggle.get_key(), specialist.get_key(), rewriter.get_key()])
+        graph_tracker.track_duration(int((time.monotonic() - graph_started) * 1000))
         graph_tracker.track_invocation_success()
     except ClientError as e:
         graph_tracker.track_invocation_failure()
