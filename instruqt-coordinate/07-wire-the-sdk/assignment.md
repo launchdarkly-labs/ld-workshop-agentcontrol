@@ -71,6 +71,7 @@ Open the [Code Editor](#tab-2) tab and open `app/server.py`.
     # ─── Challenge 07 judge injects below this marker ──────────────────────
 ```
    That selection covers the Otto Config evaluation, the Bedrock call, the history update, and the `log.info(...)` call.
+
 3. Delete the selection and paste the block below in its place. Every line starts with four spaces; if your editor re-indents on paste, fix it so the block sits inside the `chat` function.
 
 ```python

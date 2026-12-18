@@ -60,6 +60,7 @@ Otto Born baseline
 claude-haiku-4-5-20251001
 ```
    This only changes which API key the playground uses to call Haiku 4.5. Otto's variation in production still runs on Bedrock.
+
 5. Loading the config replaced the column's messages with the variation's system prompt, so add the customer turn back: below the prompt, click **Add message**. The new message defaults to the **User** role with placeholder text.
 6. Select all of the placeholder text in the new message and replace it with:
 ```text

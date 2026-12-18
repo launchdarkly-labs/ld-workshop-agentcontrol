@@ -68,6 +68,7 @@ Open the [LaunchDarkly](#tab-0) tab.
 Concierge Toggle
 ```
    The key `concierge-toggle` appears under the name as you type (there's an **Edit key** link if it ever differs). The server code in Challenge 07 looks the graph's nodes up by key, so the key has to be exact.
+
 4. Click **Create**. You land on the new Config's **Variations** tab with an untitled variation open.
 
 # Write Toggle's instructions

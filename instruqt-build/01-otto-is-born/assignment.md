@@ -45,33 +45,36 @@ By the end of this challenge:
 
 Open the [LaunchDarkly](#tab-0) tab.
 
-1. In the left-hand navigation, make sure the **Code | Agents** selector reads **Agents**, then click **Configs**.
+1. In the left-hand navigation, under **Agent management**, click **Agents**. This is the list of every Config in the project.
 2. Click **Create config** in the upper right.
-3. In the **Create config** dialog, leave the mode on **Completion**. (The other modes, **Agent** and **Judge**, come later in the series. A Config's mode is permanent.)
+3. In the **Create config** dialog, select **Completion**. The dialog opens with **Agent** selected, so make sure you change it. (The other modes, **Agent** and **Judge**, come later in the series. A Config's mode is permanent.)
 4. For **Name**, enter:
 ```text
 Otto Assistant
 ```
    The key `otto-assistant` appears under the name as you type; there's an **Edit key** link if it ever differs.
+
 5. Click **Create**.
 
 ![Create Config](../assets/ch01-create-config.png)
 
 # Add Otto's first variation
 
-The Config exists but has no variations yet — nothing to serve. You land on the **Variations** tab with an untitled draft variation open.
+The Config exists but has no variations yet — nothing to serve. You land on the **Variations** tab with a draft variation named **Variation 1** open.
 
-1. For **Variation name**, enter:
+1. Replace the **Variation name** (`Variation 1`) with:
 ```text
 Otto (Born)
 ```
    The variation key `otto-born` is derived from the name.
-2. Click **Select model**, choose **Bedrock**, and search for:
+
+2. The draft starts on an Anthropic model. Click the model name to open **Select model**, choose **Bedrock** in the provider list, and search for:
 ```text
 anthropic.claude-haiku-4-5-20251001-v1:0
 ```
    Select the first **anthropic.claude-haiku-4-5-20251001-v1:0** entry. A **Region** pill reading `global` appears next to the model; leave it.
-3. The draft already has one message with its role set to **System**. Replace its text with:
+
+3. The draft already has one message with its role set to **System** and some starter text. Select all of that text and replace it with:
 ```text
 You are a customer service assistant for ToggleWear, an online retailer. Answer questions from customers about products and store policies. Be accurate and concise.
 ```

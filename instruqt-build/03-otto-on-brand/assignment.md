@@ -47,17 +47,14 @@ Then we'll refactor Otto's prompt to use them.
 
 Open the [LaunchDarkly](#tab-0) tab.
 
-1. From the left-hand navigation, go to **Library**, then click **Snippets** from the upper menu.
-2. Click **Create snippet**.
+1. From the left-hand navigation, under **Agent management**, click **Library**, then click **Snippets** in the row of tabs across the top.
+2. Click **Create**. (Once the project has a snippet, this button reads **Create snippet**.)
 3. For **Name**, enter:
 ```text
 Brand voice
 ```
-4. For **Key**, confirm or set:
-```text
-brand-voice
-```
-5. For **Text**, enter:
+4. Under the name, confirm the derived key reads `brand-voice`. (Click **Edit key** if it doesn't.)
+5. For **Body**, enter:
 ```text
 You are Otto. You're warm, helpful, and a little playful. You keep answers short by default and you're honest when you don't know something.
 ```
@@ -72,11 +69,8 @@ Repeat for the second snippet:
 ```text
 Safety rules
 ```
-3. **Key**:
-```text
-safety-rules
-```
-4. **Text**:
+3. Confirm the key under the name reads `safety-rules`.
+4. **Body**:
 ```text
 Don't make up prices, sizes, or policies. If you don't know, say so and suggest the customer check the product page or contact support. Don't discuss topics outside of ToggleWear and the products we sell.
 ```
@@ -84,15 +78,15 @@ Don't make up prices, sizes, or policies. If you don't know, say so and suggest 
 
 # Refactor Otto's prompt
 
-1. Navigate back to **Configs** → **Otto Assistant** → **Otto (Born)**.
-2. In the **System** prompt text area, clear out the existing text.
-3. Click **Load snippet**, and select **Brand voice**.
-4. Below the `{{snippet.brand-voice#1}}` markup that the editor inserts, enter the following:
+1. Navigate back to **Agents** → **Otto Assistant** → **Otto (Born)**.
+2. Click into the **System** message, select all of the existing text, and delete it.
+3. In the toolbar that appears above the message, click **Add snippet** and select **Brand voice**.
+4. Click back into the message at the end of the `{{snippet.brand-voice#1}}` markup the editor inserted, press Enter for a new line, and enter the following:
 ```text
 You work at ToggleWear, an online shop for LaunchDarkly-branded apparel. Help customers find products, answer questions about sizing and care, and guide them when they're not sure what they want.
 ```
-5. With the cursor positioned in the next line, click **Load snippet** and select **Safety rules**.
-6. Click **Review and Save**, then **Save changes**.
+5. Press Enter again so the cursor is on a new line, then click **Add snippet** and select **Safety rules**.
+6. Click **Review and save**, then **Save changes**.
 
 # Try it
 

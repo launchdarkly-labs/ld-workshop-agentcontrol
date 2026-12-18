@@ -42,22 +42,23 @@ We're going to:
 
 # Add the premium variation
 
-Open the [LaunchDarkly](#tab-0) tab. Go to **Configs** → **Otto Assistant**.
+Open the [LaunchDarkly](#tab-0) tab. Go to **Agents** → **Otto Assistant**.
 
-1. Click **Add variation**. A new draft variation opens below Otto (Born).
-2. For **Variation name**, enter:
+1. Below Otto (Born), click **Add variation** and choose **Add empty variation**. A new draft named **Variation 2** opens.
+2. Replace the **Variation name** with:
 ```text
 Otto (Premium)
 ```
    The key `otto-premium` is derived from the name.
-3. Click **Select model**, choose **Bedrock**, search for `claude-sonnet-4-6`, and select **anthropic.claude-sonnet-4-6**.
-4. The draft has one **System** message with placeholder text. Click into it and clear it.
-5. Click **Load snippet** in the toolbar above the message and select **Brand voice**.
-6. On the next line, enter the following text:
+
+3. The draft starts on Otto (Born)'s Haiku model. Click the model name to open **Select model**, choose **Bedrock**, search for `anthropic.claude-sonnet-4-6`, and select **anthropic.claude-sonnet-4-6**. The search lists matches from every provider, so pick the entry with exactly that name.
+4. The draft has one **System** message with starter text. Click into it, select all, and delete it.
+5. Click **Add snippet** in the toolbar above the message and select **Brand voice**.
+6. Click back into the message at the end of the snippet markup, press Enter, and enter the following text on the new line:
 ```text
 You work at ToggleWear and you're talking to a premium customer. Take a little more time with them. Offer thoughtful recommendations, mention complementary items when relevant, and share interesting product details (materials, care, the story behind a design). You can be a bit warmer and more conversational.
 ```
-7. Go to the next line, click **Load snippet** and select **Safety rules**.
+7. Press Enter for another new line, then click **Add snippet** and select **Safety rules**.
 8. Click **Review and save**, then **Save changes**.
 
 Note what we just did: the premium prompt **reuses** the `brand-voice` and `safety-rules` snippets from Challenge 03. If marketing tweaks the brand voice tomorrow, both variations pick it up automatically.
@@ -72,9 +73,9 @@ Click the **Targeting** tab. Make sure the environment pill reads **Test**.
 	2. **Attribute**: type `tier` and pick **tier** from the list (the app has already sent contexts with that attribute).
 	3. **Operator**: **is one of**.
 	4. **Values**: type `premium` and pick **premium** (or **Add "premium"**) from the list.
-3. In the rule's **Serve** picker (**Select a variation...**), choose **Otto (Premium)**.
+3. Scroll down to the rule's **Serve** picker (**Select a variation...**) and choose **Otto (Premium)**. The save bar floats over the bottom of the page, so scroll until the picker is clear of it.
 4. Leave the **Default rule** as **Otto (Born)** — free shoppers and anyone without a tier still get the Haiku Otto.
-5. Click **Review and save**. The dialog summarizes **Add rule: If user tier is one of premium serve Otto (Premium)**. Click **Save**.
+5. Click **Review and save**. The **Save changes** dialog summarizes **Add rule If user tier is one of premium serve Otto (Premium)**. Click **Save**.
 
 # See it work
 

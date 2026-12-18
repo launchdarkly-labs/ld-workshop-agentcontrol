@@ -40,7 +40,7 @@ The point of this challenge is to *look*. You're not going to change anything. Y
 
 Open the [LaunchDarkly](#tab-0) tab.
 
-1. Go to **Configs** → **Otto Assistant**.
+1. Go to **Agents** → **Otto Assistant**.
 2. Click the **Monitoring** tab.
 3. Make sure the environment pill reads **Test**. The time range defaults to **Last 7 days**.
 
@@ -52,7 +52,7 @@ The dashboard breaks Otto's performance down by variation. Compare **Otto (Born)
 
 - **Requests**: how many times each variation was served. Born is busier because most simulated shoppers were free-tier (roughly 80/20).
 - **Satisfaction rating**: the share of thumbs-up ratings. Both variations score well, but Premium scores noticeably better. That's not magic — it's the model. The traffic generator weighted positive feedback higher for Sonnet.
-- **Cost**: the **Total input cost** and **Total output cost** charts read **$0.00** here because the workshop's Bedrock model configs carry no price. In your own project you'd set per-token pricing on the model config (**Library → Models**) and this is where it shows up.
+- **Cost**: the **Total input cost** and **Total output cost** charts, and the cost columns in the table, are computed from each variation's token counts and the per-token price on its model config (**Library → Models**). Premium's average cost per request is several times Born's.
 - **More charts**: click the **3 selected** menu next to the time range to add **Tokens**, **Time to first token**, **Error rate** and **Request duration**, then **Apply**. Premium (Sonnet) writes longer answers, so its output tokens and request duration run higher than Born (Haiku).
 
 Below the charts, **Group by context** switches the table from per-variation to per-context-kind, and **Export data as CSV** gives you the raw numbers. The **LLM traces** panel at the bottom stays empty in this workshop; it fills in when the observability plugin is installed alongside the AI SDK.

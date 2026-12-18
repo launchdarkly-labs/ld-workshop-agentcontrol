@@ -47,6 +47,7 @@ Open the [LaunchDarkly](#tab-0) tab. Go to **Configs** → **Otto Assistant**.
 Otto (Recommender)
 ```
    There is no key field; LaunchDarkly derives the key `otto-recommender` from this name.
+
 3. Click **Select model**, type `haiku-4-5-20251001` in the search box, and select:
 ```
 anthropic.claude-haiku-4-5-20251001-v1:0

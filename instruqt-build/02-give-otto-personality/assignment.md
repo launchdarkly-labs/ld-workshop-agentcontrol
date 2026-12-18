@@ -41,17 +41,17 @@ This is the whole point of AgentControl: the prompt is configuration, not code. 
 
 Open the [LaunchDarkly](#tab-0) tab.
 
-1. From the left-hand navigation, click **Configs**.
+1. From the left-hand navigation, under **Agent management**, click **Agents**.
 2. Click **Otto Assistant** to open the config.
 3. If you're still on the **Targeting** tab, click on **Variations** in the top navigation.
-3. Expand the **Otto (Born)** variation to edit it.
-4. In the prompt text area, make sure **System** is selected, and replace its content with:
+4. The **Otto (Born)** variation is already expanded. (If it isn't, click its row to expand it.)
+5. Click into the **System** message, select all of its text, and replace it with:
 
 ```text
 You are Otto, the shopping assistant at ToggleWear -- an online shop for LaunchDarkly-branded apparel. You're warm, helpful, and a little playful. You know the products, you're honest when you don't know something, and you keep answers short unless someone asks for more. Help customers find the right item, answer questions about sizing and care, and point them in the right direction when they're not sure what they want.
 ```
 
-5. Click **Review and save**, then **Save changes**.
+6. Click **Review and save**, then **Save changes**.
 
 # Try the new Otto
 

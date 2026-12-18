@@ -55,6 +55,7 @@ Score how warm, helpful, playful, honest and concise the response is
 otto-brand-voice-judge
 ```
    The key matters: the code you paste into `server.py` later looks the judge up by this key.
+
 6. Click **Generate judge**.
 
 LaunchDarkly drafts the judge for you: it picks a name, writes a rubric, and lands you on the new config's **Variations** tab with a **Default** variation already in place. Over the next two sections you'll replace that draft with the brand-voice rubric.

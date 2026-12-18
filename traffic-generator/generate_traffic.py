@@ -38,11 +38,22 @@ MAX_WORKERS = int(os.getenv("TRAFFIC_MAX_WORKERS", "8"))
 
 # Per-model positive-feedback rate. Sonnet beats Haiku by enough to make the
 # monitoring view visibly different between the two variations.
+# Matched by substring: the SDK reports whatever model id the variation holds
+# (e.g. "anthropic.claude-sonnet-4-6", "us.anthropic.claude-haiku-4-5-..."),
+# and those ids change as the model picker changes.
 POSITIVE_RATE = {
-    "claude-sonnet-4-5": 0.92,
-    "claude-haiku-4-5":  0.78,
+    "sonnet": 0.92,
+    "haiku":  0.78,
 }
 DEFAULT_POSITIVE_RATE = 0.75
+
+
+def model_family(model_name: str) -> str:
+    name = (model_name or "").lower()
+    for family in POSITIVE_RATE:
+        if family in name:
+            return family
+    return ""
 
 
 def load_messages() -> list[str]:
@@ -71,7 +82,8 @@ def run_session(ai_client: LDAIClient, messages: list[str], idx: int) -> str:
 
     # Simulate Bedrock-style metrics. Token counts vary with model since Sonnet
     # tends to produce longer outputs.
-    is_sonnet = cfg.model.name == "claude-sonnet-4-5"
+    family = model_family(cfg.model.name)
+    is_sonnet = family == "sonnet"
     latency_ms = random.randint(2200, 5800) if is_sonnet else random.randint(700, 2400)
     in_tokens = random.randint(50, 180) + len(msg) // 4
     out_tokens = random.randint(120, 360) if is_sonnet else random.randint(40, 180)
@@ -82,7 +94,7 @@ def run_session(ai_client: LDAIClient, messages: list[str], idx: int) -> str:
     )
     tracker.track_success()
 
-    pos_rate = POSITIVE_RATE.get(cfg.model.name, DEFAULT_POSITIVE_RATE)
+    pos_rate = POSITIVE_RATE.get(family, DEFAULT_POSITIVE_RATE)
     kind = FeedbackKind.Positive if random.random() < pos_rate else FeedbackKind.Negative
     tracker.track_feedback({"kind": kind})
 

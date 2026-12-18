@@ -127,6 +127,7 @@ Most rewrites pass, even on Nova Lite: real scores land between about 0.6 and 0.
 journalctl -u togglewear -f | grep self-heal
 ```
    Background traffic is already asking questions, so within a few seconds you'll see lines like `self-heal session=realchat-… score=0.85 passed`. Ask something yourself in the [ToggleWear](#tab-1) tab and watch your own request get graded.
+
 3. Now force a heal. In `server.py`, find `SELF_HEAL_THRESHOLD = 0.5` in the block you just pasted and change it to `0.9`. Save. Within a few requests the log shows `score=0.85 below 0.90: regenerated on us.anthropic.claude-haiku-4-5-20251001-v1:0 (was us.amazon.nova-lite-v1:0)`, and the answer the customer sees is the healed one.
 4. Put both things back: set the threshold to `0.5` again and save; then in LaunchDarkly, **Targeting → Edit → Serve → Default**, **Review and save**, **Save**.
 
