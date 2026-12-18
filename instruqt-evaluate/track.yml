@@ -13,9 +13,9 @@ description: You've shipped an AI assistant. Now make sure it's any good — and
   request-time, and per-request.
 icon: https://launchdarkly.com/favicon-dark-mode.png
 tags:
+- ai
 - bedrock
 - evaluation
-- ai
 - agentcontrol
 owner: launchdarkly
 developers:
@@ -35,5 +35,5 @@ lab_config:
   hideStopButton: false
   default_layout: AssignmentRight
   default_layout_sidebar_size: 25
-checksum: "15949011915489970852"
+checksum: "8568062476443182257"
 enhanced_loading: false
