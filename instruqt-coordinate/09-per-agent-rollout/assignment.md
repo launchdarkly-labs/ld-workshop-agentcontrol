@@ -42,7 +42,7 @@ The Concierge is five nodes. A rollout on one of them changes only that node's c
 - **Concierge Otto Rewriter** has a second variation, **Otto Rewriter (Lite)**, backed by Nova Lite with the same instructions. Setup created it.
 - Background traffic is evaluating the rewriter about once every two seconds and emitting an `otto-brand-voice-score` per session, biased by which model served it. Nova Lite's mean is well below Haiku's.
 
-Open the [LaunchDarkly](#tab-0) tab, go to **Configs → Concierge Otto Rewriter**, and look at the two variations. Then open **Configs → Concierge Toggle → Targeting** for comparison: a plain Default rule, nothing on trial.
+Open the [LaunchDarkly](#tab-0) tab, go to **Agents → Concierge Otto Rewriter**, and look at the two variations. Then open **Agents → Concierge Toggle → Targeting** for comparison: a plain Default rule, nothing on trial.
 
 # Start the guarded rollout
 
@@ -51,8 +51,8 @@ Open the [LaunchDarkly](#tab-0) tab, go to **Configs → Concierge Otto Rewriter
 3. Open **Serve** and choose **Guarded rollout** (under **Rollout**).
 4. Fill in the form:
    - **Original variation**: leave **Default**.
-   - **Target variation**: choose **Otto Rewriter (Lite)**.
-   - **Metrics to monitor**: click **Select metrics or metric groups**, type `Otto Brand` in **Search metrics**, and click **Otto Brand Voice Score**. The row is added behind the picker; close the picker by clicking anywhere outside it. In the metric row, check the **Auto rollback** checkbox.
+   - **Target variation**: it starts on **disabled**; choose **Otto Rewriter (Lite)**.
+   - **Metrics to monitor**: click **Select metrics or metric groups**, type `Otto Brand` in **Search metrics**, select **Otto Brand Voice Score**, and click **Apply**. In the metric row, check the **Auto rollback** checkbox.
    - **Target by**: leave **user**.
    - **Rollout duration**: open the dropdown and choose **Custom**. For each of the four stages, set the interval to **1** and change **hours** to **minutes**.
 5. Click **Review and save**. The **Save changes** dialog summarizes **Start release on default rule**: rollout Otto Rewriter (Lite) by user, original variation Default, duration 4 minutes in 5 steps, 1 metric. Click **Save**.
@@ -64,6 +64,6 @@ The Default rule card now reads **Release phase 1 of 1**, **Monitoring Default r
 - The card reads **Default rule rolled back automatically after detecting a regression for Otto Brand Voice Score**, with a **Review regression** link and a chart of the Lite variation's score sitting well below the original.
 - The rewriter snaps back to **Default** on Haiku.
 
-While that's happening, open **Configs → Concierge Curator → Targeting** in another look. Nothing changed. The Curator never knew there was a rollout. That is the point of per-agent rollouts: the risk is scoped to the node you're changing.
+While that's happening, open **Agents → Concierge Curator → Targeting** in another look. Nothing changed. The Curator never knew there was a rollout. That is the point of per-agent rollouts: the risk is scoped to the node you're changing.
 
 Click **Check** when the guarded rollout on Concierge Otto Rewriter is running or has already rolled back, and the other four agents are untouched.

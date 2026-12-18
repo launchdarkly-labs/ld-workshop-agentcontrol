@@ -5,7 +5,7 @@ AUTH="Authorization: ${LAUNCHDARKLY_ACCESS_TOKEN}"
 GRAPH=$(curl -s -X GET "${API}/projects/${LD_PROJECT_KEY}/agent-graphs/concierge" \
   -H "$AUTH" -H 'LD-API-Version: beta')
 if [ "$(printf '%s' "$GRAPH" | jq -r '.key // "null"')" != "concierge" ]; then
-  fail-message "There's no agent graph with key concierge yet. Under Agents, open Graphs, click Create new graph, name it Concierge (key concierge), and click Create."
+  fail-message "There's no agent graph with key concierge yet. Under Agents, open the Multi-agent graphs tab, select Concierge Toggle as the agent, enter the graph name Concierge (the key concierge is derived from it), and click Create Graph."
   exit 1
 fi
 ROOT=$(printf '%s' "$GRAPH" | jq -r '.rootConfigKey // ""')
@@ -28,7 +28,7 @@ for spec in concierge-curator concierge-tailor concierge-tracker; do
 done
 for route in product sizing orders; do
   if ! printf '%s' "$GRAPH" | jq -e --arg r "$route" '.edges[]? | select(.sourceConfig == "concierge-toggle") | select((.handoff.route // "") == $r)' > /dev/null 2>&1; then
-    fail-message "None of Toggle's edges carries handoff {\"route\": \"${route}\"}. Click the + on each Toggle edge and enter the routing JSON from the lab. The server uses that handoff data to pick the specialist."
+    fail-message "None of Toggle's edges carries handoff {\"route\": \"${route}\"}. Click Edit on each Toggle edge and enter the routing JSON from the lab. The server uses that handoff data to pick the specialist."
     exit 1
   fi
 done

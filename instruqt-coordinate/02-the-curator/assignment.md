@@ -40,7 +40,7 @@ The catalog is already in your project. In Evaluate you created the `product-cat
 
 Open the [LaunchDarkly](#tab-0) tab.
 
-1. **Configs** → **Create config**. Choose **Agent**.
+1. **Agents** → **Create config**. Leave **Agent** selected.
 2. For **Name**, enter exactly:
 ```text
 Concierge Curator
@@ -49,9 +49,9 @@ Concierge Curator
 
 # Write the Curator's instructions
 
-1. Name the variation `Default`.
-2. **Select model** → **Bedrock** → search `haiku-4-5-20251001` → select **us.anthropic.claude-haiku-4-5-20251001-v1:0**.
-3. Click into the empty **Agent task** box. A small toolbar appears above it; click **Load snippet** and choose **Product catalog**. A `{{snippet.product-catalog#1}}` chip appears.
+1. Rename the variation from `Variation 1` to `Default`.
+2. Click the model button → **Bedrock** → search `haiku-4-5-20251001` → select **us.anthropic.claude-haiku-4-5-20251001-v1:0**.
+3. Click into the empty **Agent task** box. A small toolbar appears above it; click **Add snippet** and choose **Product catalog**. A `{{snippet.product-catalog#1}}` chip appears.
 4. On a new line below it, paste:
 ```text
 You are the Curator, ToggleWear's product specialist. A customer asked a product question and Toggle routed it to you.

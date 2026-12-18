@@ -210,6 +210,6 @@ Every request logs the route Toggle chose, the specialist that drafted, and the 
 
 # In LaunchDarkly
 
-Open the [LaunchDarkly](#tab-0) tab and go to **Agents → Graphs → Concierge**. The **Graph** tab now carries numbers: **Global values** at the top shows the graph's invocations, and every node card shows its own **Invocations** (with the share of traffic that reached it), **Avg. duration**, **Error rate** and token counts. Toggle and the rewriter sit at 100% because every request passes through them; the three specialists split the rest according to what customers asked. The **Monitoring** tab charts the same metrics over time, all tagged with the one graph key.
+Open the [LaunchDarkly](#tab-0) tab and go to **Agents → Multi-agent graphs → Concierge**. The **Graph** tab now carries numbers: **Global values** at the top shows the graph's invocations, and every node card shows its own **Invocations** (with its share of all the node calls in the graph), **Avg. duration**, **Error rate** and token counts. Toggle and the rewriter each sit near a third because every request passes through both; the three specialists split the remaining third according to what customers asked. The **Monitoring** tab charts the same metrics over time, all tagged with the one graph key.
 
 Click **Check** when `server.py` evaluates the `concierge` graph, the old Otto block is gone, and the app answers a question through the team.

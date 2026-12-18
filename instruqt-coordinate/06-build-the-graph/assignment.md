@@ -41,30 +41,30 @@ The graph is data, not code. LaunchDarkly doesn't run it or call any model. Your
 
 Open the [LaunchDarkly](#tab-0) tab.
 
-1. In the left-hand navigation, make sure the **Code | Agents** selector reads **Agents**, then click **Graphs**.
-2. Click **Create new graph**.
-3. For **Name**, enter:
+1. In the left-hand navigation, under **Agent management**, click **Agents**, then open the **Multi-agent graphs** tab. The page reads **Create your first agent graph**, with a short form.
+2. Under **Select an agent**, choose **Concierge Toggle**. The agent you pick here is the graph's root, where every request starts.
+3. For **Graph name**, enter:
 ```text
 Concierge
 ```
-   The key `concierge` appears under the name (there's an **Edit key** link if it differs).
+   There's no key field. LaunchDarkly derives the key `concierge` from the name, and the server code in Challenge 07 asks for the graph by that key, so the name has to be exact.
 
 4. For **Description**, enter:
 ```text
 Toggle triages, a specialist answers, Otto rewrites.
 ```
-5. Click **Create**. The graph builder opens on the **Graph** tab with an empty canvas.
+5. Click **Create Graph**. The graph builder opens on the **Graph** tab with Toggle already on the canvas as the root node.
 
 # Add the root and the specialists
 
-Every node is an agent Config. The first node you add is the root, where the workflow starts. Nodes are added from their parent: each node has an arrow handle at its bottom edge, and clicking it adds a connected child.
+Every node is an agent Config. Toggle, the agent you picked in the form, is the root. Every other node is added from its parent: each node has an arrow handle at its bottom edge, and clicking it adds a connected child.
 
-1. Click **Add your first agent**. A node appears with a **Select an agent...** picker; choose **Concierge Toggle**. Toggle is now the root.
-2. Click the **↓** handle at the bottom of the Toggle node. A new connected node appears; in its picker choose **Concierge Curator**.
+1. The canvas opens zoomed in on Toggle. Click **Fit View** (the frame icon in the canvas controls, bottom left) or **Zoom Out** so you can see below the node.
+2. Click the **↓** handle at the bottom of the Toggle node. A new connected node appears with a **Select an agent...** picker; choose **Concierge Curator**.
 3. Click Toggle's **↓** handle again and choose **Concierge Tailor**.
 4. Click Toggle's **↓** handle once more and choose **Concierge Tracker**.
 
-Use **Fit View** (the frame icon in the canvas controls, bottom left) whenever the nodes run off screen.
+Use **Fit View** again whenever the nodes run off screen.
 
 # Add Otto and the handoff data
 

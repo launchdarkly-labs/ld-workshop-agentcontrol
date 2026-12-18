@@ -26,4 +26,4 @@ enhanced_loading: null
 
 # Quick check
 
-One question on what the Concierge taught you so far. Pick the best answer and click **Check**.
+One question on what the Concierge taught you so far. Pick the best answer and click **Next**.

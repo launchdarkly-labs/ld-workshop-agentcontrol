@@ -43,7 +43,7 @@ The voice comes from where it has always come from. Build put it in the `brand-v
 
 Open the [LaunchDarkly](#tab-0) tab.
 
-1. **Configs** → **Create config**. Choose **Agent**.
+1. **Agents** → **Create config**. Leave **Agent** selected.
 2. For **Name**, enter exactly:
 ```text
 Concierge Otto Rewriter
@@ -54,9 +54,9 @@ Concierge Otto Rewriter
 
 The rewriter gets the customer's question and the specialist's draft in the message it receives, not in its agent task. Anything in double braces in an agent task is a Mustache tag that LaunchDarkly renders before the SDK hands the text over, so an agent task is no place for per-request data.
 
-1. Name the variation `Default`.
-2. **Select model** → **Bedrock** → search `haiku-4-5-20251001` → select **us.anthropic.claude-haiku-4-5-20251001-v1:0**.
-3. Click into the empty **Agent task** box, click **Load snippet** in the toolbar above it, and choose **Brand voice**. A `{{snippet.brand-voice#1}}` chip appears.
+1. Rename the variation from `Variation 1` to `Default`.
+2. Click the model button → **Bedrock** → search `haiku-4-5-20251001` → select **us.anthropic.claude-haiku-4-5-20251001-v1:0**.
+3. Click into the empty **Agent task** box, click **Add snippet** in the toolbar above it, and choose **Brand voice**. A `{{snippet.brand-voice#1}}` chip appears.
 4. On a new line below it, paste:
 ```text
 You are Otto in your new role on ToggleWear's Concierge team: the last stop before a response reaches the customer. A specialist has drafted a factually correct but plainly worded answer. Rewrite it in your own voice.
@@ -79,6 +79,6 @@ A config's first saved variation is served automatically: the config is switched
 
 # Two Ottos
 
-Open **Configs** and look at **Otto Assistant** next to **Concierge Otto Rewriter**. Same voice, same snippet, different modes. Otto Assistant keeps serving the ToggleWear app exactly as before until Challenge 07 switches the app over to the graph. Nothing about him changes; the team is built around him.
+Open **Agents** and look at **Otto Assistant** next to **Concierge Otto Rewriter**. Same voice, same snippet, different modes. Otto Assistant keeps serving the ToggleWear app exactly as before until Challenge 07 switches the app over to the graph. Nothing about him changes; the team is built around him.
 
 Click **Check** when the rewriter exists in agent mode, loads the brand-voice snippet, tells Otto to rewrite the draft, and serves Default in Test.

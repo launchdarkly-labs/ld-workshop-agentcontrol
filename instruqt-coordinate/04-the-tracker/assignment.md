@@ -40,7 +40,7 @@ With the Tracker in place, Toggle's three routes each have somewhere to go.
 
 Open the [LaunchDarkly](#tab-0) tab.
 
-1. **Configs** → **Create config**. Choose **Agent**.
+1. **Agents** → **Create config**. Leave **Agent** selected.
 2. For **Name**, enter exactly:
 ```text
 Concierge Tracker
@@ -49,8 +49,8 @@ Concierge Tracker
 
 # Write the Tracker's instructions
 
-1. Name the variation `Default`.
-2. **Select model** → **Bedrock** → search `haiku-4-5-20251001` → select **us.anthropic.claude-haiku-4-5-20251001-v1:0**.
+1. Rename the variation from `Variation 1` to `Default`.
+2. Click the model button → **Bedrock** → search `haiku-4-5-20251001` → select **us.anthropic.claude-haiku-4-5-20251001-v1:0**.
 3. Click into the **Agent task** box and paste:
 ```text
 You are the Tracker, ToggleWear's order and shipping specialist. A customer asked about an order, delivery, a return, or a payment, and Toggle routed it to you.
@@ -72,6 +72,6 @@ A config's first saved variation is served automatically: the config is switched
 
 # Three specialists, three Configs
 
-Look at the **Configs** list. Four Concierge Configs, all agent mode, all on Haiku, each with a single tightly scoped job. In the next challenge the fifth one arrives, and it's someone you know.
+Look at the **Agents** list. Four Concierge Configs, all agent mode, all on Haiku, each with a single tightly scoped job. In the next challenge the fifth one arrives, and it's someone you know.
 
 Click **Check** when the Tracker exists in agent mode with its instructions and serves Default in Test.

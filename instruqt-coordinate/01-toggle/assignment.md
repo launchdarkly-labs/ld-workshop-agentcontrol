@@ -61,25 +61,25 @@ One thing to notice as you create it: the **Create config** dialog asks for a mo
 
 Open the [LaunchDarkly](#tab-0) tab.
 
-1. From the left-hand navigation, click **Configs**, then click **Create config** at the top right.
-2. In the **Create config** dialog, choose **Agent** from the mode selector.
+1. In the left-hand navigation, under **Agent management**, click **Agents**, then click **Create config** at the top right.
+2. In the **Create config** dialog, leave **Agent** selected. It's the default; the other two modes are **Completion** and **Judge**.
 3. For **Name**, enter exactly:
 ```text
 Concierge Toggle
 ```
    The key `concierge-toggle` appears under the name as you type (there's an **Edit key** link if it ever differs). The server code in Challenge 07 looks the graph's nodes up by key, so the key has to be exact.
 
-4. Click **Create**. You land on the new Config's **Variations** tab with an untitled variation open.
+4. Click **Create**. You land on the new Config's **Variations** tab with a draft variation named **Variation 1** open.
 
 # Write Toggle's instructions
 
 An agent variation has one text box, **Agent task**: the instructions the model is given. That's the whole difference from a completion variation's message list. Toggle's instructions are deliberately strict: he classifies, he doesn't chat.
 
-1. For the variation name, enter:
+1. Replace the variation name `Variation 1` with:
 ```text
 Default
 ```
-2. Click **Select model**, choose **Bedrock**, search for `haiku-4-5-20251001`, and select **us.anthropic.claude-haiku-4-5-20251001-v1:0** (the only `us.` entry). A **Region** pill reading `global` appears next to the model; leave it.
+2. Click the model button (it shows the preselected model), choose **Bedrock** in the provider list, search for `haiku-4-5-20251001`, and select **us.anthropic.claude-haiku-4-5-20251001-v1:0** (the only `us.` entry). A **Select region** button appears next to the model; leave it.
 3. Click into the **Agent task** box and paste:
 ```text
 You are Toggle, the front desk of ToggleWear's Concierge team. ToggleWear is an online shop for LaunchDarkly-branded apparel.

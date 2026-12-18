@@ -39,7 +39,7 @@ Sizing questions are where an assistant is most tempted to guess. The Tailor kno
 
 Open the [LaunchDarkly](#tab-0) tab.
 
-1. **Configs** → **Create config**. Choose **Agent**.
+1. **Agents** → **Create config**. Leave **Agent** selected.
 2. For **Name**, enter exactly:
 ```text
 Concierge Tailor
@@ -48,8 +48,8 @@ Concierge Tailor
 
 # Write the Tailor's instructions
 
-1. Name the variation `Default`.
-2. **Select model** → **Bedrock** → search `haiku-4-5-20251001` → select **us.anthropic.claude-haiku-4-5-20251001-v1:0**.
+1. Rename the variation from `Variation 1` to `Default`.
+2. Click the model button → **Bedrock** → search `haiku-4-5-20251001` → select **us.anthropic.claude-haiku-4-5-20251001-v1:0**.
 3. Click into the **Agent task** box and paste:
 ```text
 You are the Tailor, ToggleWear's sizing specialist. A customer asked about fit or sizing and Toggle routed it to you.
