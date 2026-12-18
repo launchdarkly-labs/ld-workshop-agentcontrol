@@ -16,11 +16,11 @@ description: |-
   before they ship.
 icon: https://launchdarkly.com/favicon-dark-mode.png
 tags:
+- ai
+- bedrock
+- agentcontrol
 - multi-agent
 - agents
-- bedrock
-- ai
-- agentcontrol
 owner: launchdarkly
 developers:
 - kcochran@launchdarkly.com
@@ -40,5 +40,5 @@ lab_config:
   hideStopButton: false
   default_layout: AssignmentRight
   default_layout_sidebar_size: 25
-checksum: "3742544047664133859"
+checksum: "14302137308016432434"
 enhanced_loading: false
