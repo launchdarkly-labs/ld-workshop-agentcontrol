@@ -41,7 +41,7 @@ This challenge adds a second judge that scores **accuracy against the product ca
 
 Open the [LaunchDarkly](#tab-0) tab.
 
-1. Navigate to **Library → Snippets** and click **Create snippet**.
+1. In the left-hand navigation, under **Agent management**, click **Library**, open the **Snippets** tab, and click **Create snippet**.
 2. For **Name**, enter:
 ```text
 Product catalog
@@ -68,8 +68,8 @@ Otto should not invent stock, sizes, materials beyond what's listed, colors not 
 
 # Create the judge Config
 
-1. From the left-hand navigation, click **Configs**, then click **Create config**.
-2. In the **Create config** dialog, choose **Judge**.
+1. In the left-hand navigation, click **Agents**, then click **Create config**.
+2. In the **Create config** dialog, select **Judge**.
 3. For **What should this judge evaluate?**, enter:
 ```text
 Check whether product claims in the response match the ToggleWear catalog
@@ -85,12 +85,12 @@ As in Challenge 03, LaunchDarkly drafts a name, a rubric, and a **Default** vari
 
 # Rewrite the Default variation
 
-1. In the **Default** variation, click the model selector, choose **Bedrock**, and search for and select:
+1. In the **Default** variation, click the model button, choose **Bedrock** in the provider list, and search for and select:
 ```text
 anthropic.claude-haiku-4-5-20251001-v1:0
 ```
 2. Click into the **System** message, select all of its text, and delete it.
-3. With the empty System message focused, click **Load snippet** and choose **Product catalog**.
+3. With the empty System message focused, click **Add snippet** in the toolbar above the message and choose **Product catalog**.
 4. On a new line below the snippet chip, paste:
 ```text
 You are evaluating whether Otto's response to a customer makes any factual product claims that contradict the ToggleWear catalog above.
@@ -110,7 +110,7 @@ Respond with ONLY a number between 0.0 and 1.0. No other text.
 ```
 5. Delete the generated **MESSAGE HISTORY** and **RESPONSE TO EVALUATE** helper messages (hover each and click its trash icon). Only the System message should remain.
 6. Click **Review and save**, then **Save changes**.
-7. In the right-hand panel, click the pencil next to **Name** and rename the config to `Otto Claim Accuracy Judge`. Then click the pencil next to **Desired direction**, choose **Higher is better**, and save.
+7. In the right-hand panel, click the pencil next to **Name** and rename the config to `Otto Claim Accuracy Judge`. Then confirm **Desired direction** reads **Higher is better** (click its pencil to change it if not).
 
 # Confirm the judge is on
 
@@ -121,9 +121,9 @@ Respond with ONLY a number between 0.0 and 1.0. No other text.
 
 # Attach the judge to Otto
 
-1. Navigate to **Configs** → **Otto Assistant**.
+1. In the left-hand navigation, click **Agents**, then open **Otto Assistant**.
 2. For both **Otto (Born)** and **Otto (Premium)**:
-  * Below the prompt, click **+ Add judges**.
+  * Below the prompt, click **Add judges**.
   * Check **Otto Claim Accuracy Judge** and click **Add 1 judge**.
   * In the **Judges** table, set its **Sampling percentage** to **25**.
 3. Click **Review and save**, then **Save changes**.

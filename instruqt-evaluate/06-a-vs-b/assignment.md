@@ -39,26 +39,26 @@ You can argue either side from the prompts alone. That's the whole point. Run an
 
 # Add the contender variation
 
-Open the [LaunchDarkly](#tab-0) tab. Go to **Configs** → **Otto Assistant**.
+Open the [LaunchDarkly](#tab-0) tab. In the left-hand navigation, under **Agent management**, click **Agents**, then open **Otto Assistant**.
 
-1. At the bottom of the variations list, click **Add variation**. A new **Untitled variation** card opens in **Draft** state.
-2. For the variation name, enter:
+1. At the bottom of the variations list, click **Add variation** and choose **Add empty variation**. A new card named **Variation 3** opens in **Draft** state.
+2. Replace the variation name (`Variation 3`) with:
 ```text
 Otto (Recommender)
 ```
-   There is no key field; LaunchDarkly derives the key `otto-recommender` from this name.
+   LaunchDarkly derives the key `otto-recommender` from this name, which is the key the lab checks for. Leave **Edit variation key** alone.
 
-3. Click **Select model**, type `haiku-4-5-20251001` in the search box, and select:
+3. Look at the model button. If it doesn't already show the model below, click it, type `haiku-4-5-20251001` in the search box, and select:
 ```
 anthropic.claude-haiku-4-5-20251001-v1:0
 ```
 4. In the prompt area, make sure **System** is selected, then select all of the placeholder text and delete it.
-5. Click **Load snippet** and select **Brand voice**.
-6. On the next line, enter the following text:
+5. Click **Add snippet** in the toolbar above the message and select **Brand voice**.
+6. Click back into the message, press Enter for a new line below the snippet, and enter the following text:
 ```text
 You work at ToggleWear, an online shop for LaunchDarkly-branded apparel. Help customers find products, answer questions about sizing and care, and guide them when they're not sure what they want. When recommending a product, briefly mention one complementary item from the catalog that pairs well with it — keep it natural, not pushy.
 ```
-7. Go to the next line, click **Load snippet** and select **Safety rules**.
+7. Press Enter for another new line, then click **Add snippet** and select **Safety rules**.
 8. Click **Review and save**, then **Save changes**.
 
 Compare this prompt to **Otto (Born)**'s in the same UI. The only delta is one sentence about complementary items. Everything else — brand voice, safety, model — is identical.
@@ -80,7 +80,7 @@ Adding a one-sentence prompt to suggest a complementary item improves brand-voic
 7. Under **Variations and audience targeting**:
   * **Assignment method**: leave **LaunchDarkly flag or config**.
   * **Flag or config**: click **Find a flag or config by name or key** and select **otto-assistant** (listed under Configs).
-  * **Targeting rule**: leave **Default Rule**. The caption reads *All user contexts will be targeted*.
+  * **Targeting rule**: leave **Default rule**. The caption reads *All user contexts will be targeted*.
   * **Randomize by**: leave **user**.
 8. Under **Audience allocation**:
   * **Variation served to user contexts outside this experiment**: leave **Otto (Born)**.
@@ -92,7 +92,7 @@ Adding a one-sentence prompt to suggest a complementary item improves brand-voic
   * Back on the page, make sure **Control** shows **Otto (Born)**.
 10. Under **Metrics**:
   * **Metric source**: leave **LaunchDarkly hosted**.
-  * Click **Select metrics or metric groups**, check **Otto Brand Voice Score**, and click **Done**. It becomes the primary metric.
+  * Click **Select metrics or metric groups**, select **Otto Brand Voice Score** (not the similarly named **Otto-brand-voice-judge** metric), and click **Apply**. It becomes the primary metric.
 11. Under **Statistical approach and success criteria**, open **Statistical approach** and choose **Bayesian**. Leave everything else at the default value.
 12. At the top of the page, click **Save**. The banner changes to **Experiment design is complete**.
 
@@ -102,7 +102,7 @@ The experiment is created in a draft state. To begin collecting data, start the 
 
 * In the banner at the top of the **Design** tab, click **Start**, then confirm with **Start experiment**. The page switches to the **Results** tab and the banner shows the experiment running.
 
-> A background traffic generator is already firing — about two simulated users per second, each scored by the brand-voice judge. Once the iteration starts, traffic splits ~50/50 between the two variations. After a minute or two, the results panel will have enough data to call a winner.
+> A background traffic generator is already firing — about two simulated users per second, each scored by the brand-voice judge. Once the iteration starts, traffic splits ~50/50 between the two variations. Exposures show up within a minute; the results table usually fills in and names a winner after five to ten minutes (refresh the page if it still reads **Results pending**).
 
 # Read the results
 

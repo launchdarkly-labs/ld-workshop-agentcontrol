@@ -49,13 +49,13 @@ A low-rate stream of chat traffic is already flowing in the background, so by th
 
 Open the [LaunchDarkly](#tab-0) tab.
 
-1. Go to **Configs** → **Otto Assistant**. The **Otto (Born)** variation is expanded at the top of the **Variations** tab.
-2. Below the prompt, next to **Add message** and **Add tools**, click **+ Add judges**.
+1. In the left-hand navigation, under **Agent management**, click **Agents**, then open **Otto Assistant**. The **Otto (Born)** variation is expanded at the top of the **Variations** tab.
+2. Below the prompt, next to **Add message** and **Add tools**, click **Add judges**.
 3. Check **All judges** (or check **Accuracy**, **Relevance**, and **Toxicity** individually), then click **Add 3 judges**.
 4. A **Judges** table appears under the prompt with one row per judge, showing its **Event key** (`$ld:ai:judge:accuracy` and so on), a **Provider** dropdown, and a **Sampling percentage** that defaults to 10%. Set each sampling percentage to **25**.
 5. At the top right, click **Review and save**, then **Save changes**.
 
-Adding the judges also created three judge-mode configs in your project — **Accuracy**, **Relevance**, and **Toxicity** — which you'll see in the Configs list. Those are the judges themselves; what you attached to Otto (Born) is a reference to each one plus a sampling rate.
+Adding the judges also created three judge-mode configs in your project — **Accuracy**, **Relevance**, and **Toxicity** — which you'll see in the **Agents** list (there's a **Judges** tab that filters to them). Those are the judges themselves; what you attached to Otto (Born) is a reference to each one plus a sampling rate.
 
 # Watch the scores
 

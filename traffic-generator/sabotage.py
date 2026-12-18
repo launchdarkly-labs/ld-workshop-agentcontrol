@@ -46,7 +46,7 @@ from ldclient import Context, LDClient  # noqa: E402
 from ldclient.config import Config as LDConfig  # noqa: E402
 
 OTTO_CONFIG_KEY = "otto-assistant"
-FORMAL_MODEL_NAME = "nova-pro"  # the Formal variation's model_config_key.model_id
+FORMAL_MODEL_NAME = "nova-pro"  # substring of the Formal variation's model id (e.g. amazon.nova-pro-v1:0)
 
 
 def main() -> int:
@@ -69,7 +69,7 @@ def main() -> int:
         cfg = ai_client.completion_config(
             OTTO_CONFIG_KEY, ctx, AICompletionConfigDefault(enabled=False)
         )
-        if cfg.enabled and cfg.model is not None and cfg.model.name == FORMAL_MODEL_NAME:
+        if cfg.enabled and cfg.model is not None and FORMAL_MODEL_NAME in (cfg.model.name or "").lower():
             ld_client.track("otto-brand-voice-score", ctx, None, 0.0)
             hits += 1
         else:

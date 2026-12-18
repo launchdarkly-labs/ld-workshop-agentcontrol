@@ -34,7 +34,7 @@ PLAYGROUNDS=$(curl -fsS -X GET \
 
 PLAYGROUND_COUNT=$(printf '%s' "$PLAYGROUNDS" | jq -r '.items // [] | length')
 if [ "$PLAYGROUND_COUNT" -lt 1 ]; then
-  fail-message "You haven't created a playground yet. In the LaunchDarkly UI, switch to Agents, open Playgrounds, click New playground, and load the Otto (Born) and Otto (Premium) variations into sides A and B."
+  fail-message "You haven't created a playground yet. In the LaunchDarkly UI, open Evaluations, click Run evaluations, choose From playground, click New playground, and load the Otto (Born) and Otto (Premium) variations into sides A and B."
   exit 1
 fi
 
@@ -53,6 +53,7 @@ fi
 # Walk runs newest-first looking for one with graded rows. A run that hit a
 # provider error has state PERMANENT_ERROR and a statusReason we can surface.
 FOUND_GRADED_RUN=0
+GRADING_ERRORS=0
 LAST_ERROR=""
 # Run items (verified live 2026-10-07): {id, evaluation:{id,name,...}, dataset,
 # state (PENDING | COMPLETE | PERMANENT_ERROR), rowCount, selectedRowCount,
@@ -67,25 +68,37 @@ for ROW in $(printf '%s' "$RUNS" | jq -r '.items[] | "\(.evaluation.id // .evalu
     LAST_ERROR=$(printf '%s' "$RUNS" | jq -r --arg id "$RUN_ID" '.items[] | select(.id == $id) | .statusReason // ""')
     continue
   fi
-  if [ "$STATE" = "COMPLETE" ] && [ "${COMPLETED:-0}" -gt 0 ]; then
-    FOUND_GRADED_RUN=1
-    break
-  fi
-  # Fall back to the summary (statusCounts: total/passed/failed/error/pending).
+  # A run can be COMPLETE with every row's grade in error (the generation
+  # worked but the evaluation model did not), so look at the summary
+  # (statusCounts: total/passed/failed/error/pending) when we can get it.
+  SUMMARY='{}'
   if [ -n "$EVAL_ID" ]; then
     SUMMARY=$(curl -fsS -X GET \
       "${API}/evaluations/${EVAL_ID}/runs/${RUN_ID}/summary" \
       -H "$AUTH" -H 'LD-API-Version: beta' 2>/dev/null || echo '{}')
-    GRADED=$(printf '%s' "$SUMMARY" | jq -r '(.statusCounts.passed // 0) + (.statusCounts.failed // 0)')
-    if [ "${GRADED:-0}" -gt 0 ]; then
-      FOUND_GRADED_RUN=1
-      break
+  fi
+  GRADED=$(printf '%s' "$SUMMARY" | jq -r '(.statusCounts.passed // 0) + (.statusCounts.failed // 0)' 2>/dev/null || echo 0)
+  ERRORED=$(printf '%s' "$SUMMARY" | jq -r '.statusCounts.error // 0' 2>/dev/null || echo 0)
+  HAS_COUNTS=$(printf '%s' "$SUMMARY" | jq -r 'has("statusCounts")' 2>/dev/null || echo false)
+  if [ "${GRADED:-0}" -gt 0 ]; then
+    FOUND_GRADED_RUN=1
+    break
+  fi
+  if [ "$STATE" = "COMPLETE" ] && [ "${COMPLETED:-0}" -gt 0 ]; then
+    if [ "$HAS_COUNTS" = "true" ] && [ "${ERRORED:-0}" -gt 0 ]; then
+      GRADING_ERRORS=1
+      continue
     fi
+    # No summary available: a completed run is the best signal we have.
+    FOUND_GRADED_RUN=1
+    break
   fi
 done
 
 if [ "$FOUND_GRADED_RUN" -ne 1 ]; then
-  if [ -n "$LAST_ERROR" ]; then
+  if [ "$GRADING_ERRORS" -eq 1 ]; then
+    fail-message "Your run generated answers, but every row's grade came back as Error. In the right-hand panel, under Evaluation model, pick claude-sonnet-4-6 on the Anthropic provider, then click Run all again."
+  elif [ -n "$LAST_ERROR" ]; then
     fail-message "Your run finished with an error: ${LAST_ERROR}. This usually means the playground could not reach the model provider. Make sure both columns use the Anthropic provider (not Bedrock), then click Run all again."
   else
     fail-message "Your run hasn't finished grading yet. Wait for the A output and B output columns to fill in (usually under a minute for 15 rows), then click Check again."

@@ -49,7 +49,7 @@ Today you'll wire the middle one, twice: first by letting LaunchDarkly do it wit
 
 # Setup deliberately put Otto in a bad state
 
-Open the [LaunchDarkly](#tab-0) tab. Go to **Configs → Otto Assistant → Targeting**.
+Open the [LaunchDarkly](#tab-0) tab. In the left-hand navigation, under **Agent management**, click **Agents**, open **Otto Assistant**, and click the **Targeting** tab.
 
 The **Default rule** is currently serving **Otto (Formal)** to all users. (Ignore the note on the card about an experiment; that's Challenge 06's stopped experiment.) The realchat traffic generator is sending real customer questions through; Formal's corporate prompt makes the brand-voice judge unhappy on most of them, so `otto-brand-voice-score` is sitting well below 0.5.
 

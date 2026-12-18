@@ -60,7 +60,7 @@ locals {
 
   # Playground defaults the learner does not change in ch01.
   evaluation_provider = "Anthropic"
-  evaluation_model    = "Anthropic.claude-sonnet-4-5"
+  evaluation_model    = "Anthropic.claude-sonnet-4-6"
   criteria_json = jsonencode([{
     criterionType = "answer_relevancy"
     kind          = "deepeval"

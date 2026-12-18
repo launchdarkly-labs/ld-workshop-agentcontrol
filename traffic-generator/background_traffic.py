@@ -41,10 +41,13 @@ PREMIUM_RATIO = float(os.getenv("TRAFFIC_PREMIUM_RATIO", "0.30"))
 
 # Per-model positive-feedback rates. Formal (Nova Pro) scores low so its
 # brand-voice metric drifts below baseline when traffic flows to it.
+# Keys are matched as substrings of cfg.model.name, because the SDK reports
+# whatever model id the variation holds ("anthropic.claude-sonnet-4-6",
+# "us.anthropic.claude-haiku-4-5-...", "amazon.nova-pro-v1:0", ...).
 POSITIVE_RATE = {
-    "claude-sonnet-4-5": 0.92,
-    "claude-haiku-4-5":  0.78,
-    "nova-pro":          0.30,
+    "sonnet":   0.92,
+    "haiku":    0.78,
+    "nova-pro": 0.30,
 }
 DEFAULT_POSITIVE_RATE = 0.70
 
@@ -52,11 +55,19 @@ DEFAULT_POSITIVE_RATE = 0.70
 # [0.0, 1.0]. Nova Pro's mean is well below the others to drive a
 # regression detection on the guarded rollout.
 BRAND_VOICE = {
-    "claude-sonnet-4-5": (0.85, 0.06),
-    "claude-haiku-4-5":  (0.72, 0.08),
-    "nova-pro":          (0.22, 0.10),
+    "sonnet":   (0.85, 0.06),
+    "haiku":    (0.72, 0.08),
+    "nova-pro": (0.22, 0.10),
 }
 DEFAULT_BRAND_VOICE = (0.65, 0.10)
+
+
+def model_family(model_name: str) -> str:
+    name = (model_name or "").lower()
+    for family in POSITIVE_RATE:
+        if family in name:
+            return family
+    return ""
 
 _running = True
 
@@ -96,8 +107,9 @@ def main() -> int:
         )
         if cfg.enabled and cfg.model is not None:
             tracker = cfg.create_tracker()
-            is_sonnet = cfg.model.name == "claude-sonnet-4-5"
-            is_nova = cfg.model.name == "nova-pro"
+            family = model_family(cfg.model.name)
+            is_sonnet = family == "sonnet"
+            is_nova = family == "nova-pro"
             if is_sonnet:
                 latency_ms = random.randint(2200, 5800)
                 out_tokens = random.randint(120, 360)
@@ -113,13 +125,13 @@ def main() -> int:
                 TokenUsage(total=in_tokens + out_tokens, input=in_tokens, output=out_tokens)
             )
             tracker.track_success()
-            pos_rate = POSITIVE_RATE.get(cfg.model.name, DEFAULT_POSITIVE_RATE)
+            pos_rate = POSITIVE_RATE.get(family, DEFAULT_POSITIVE_RATE)
             kind = FeedbackKind.Positive if random.random() < pos_rate else FeedbackKind.Negative
             tracker.track_feedback({"kind": kind})
 
             # Emit a brand-voice score weighted by model. Formal (Nova Pro)
             # drifts the metric below threshold so the guarded rollout fires.
-            mean, std = BRAND_VOICE.get(cfg.model.name, DEFAULT_BRAND_VOICE)
+            mean, std = BRAND_VOICE.get(family, DEFAULT_BRAND_VOICE)
             score = max(0.0, min(1.0, random.gauss(mean, std)))
             ld_client.track("otto-brand-voice-score", ctx, None, score)
 

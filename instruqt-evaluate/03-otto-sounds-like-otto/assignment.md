@@ -43,8 +43,8 @@ Custom judges are AgentControl Configs in **judge mode**. They have a prompt tha
 
 Open the [LaunchDarkly](#tab-0) tab.
 
-1. From the left-hand navigation, click **Configs**, then click **Create config** at the top right.
-2. In the **Create config** dialog, choose **Judge** from the mode selector.
+1. In the left-hand navigation, under **Agent management**, click **Agents**, then click **Create config** at the top right.
+2. In the **Create config** dialog, select **Judge** (the dialog opens with **Agent** selected).
 3. For **What should this judge evaluate?**, enter:
 ```text
 Score how warm, helpful, playful, honest and concise the response is
@@ -64,12 +64,12 @@ LaunchDarkly drafts the judge for you: it picks a name, writes a rubric, and lan
 
 The generated **Default** variation runs on Sonnet 4.5 and carries a three-message rubric (a system prompt plus **MESSAGE HISTORY** and **RESPONSE TO EVALUATE** helper messages). Replace it with a single system prompt built on the brand-voice snippet.
 
-1. In the **Default** variation, click the model selector (it shows `anthropic.claude-sonnet-4-5-...`), choose **Bedrock**, and search for and select:
+1. In the **Default** variation, click the model button (it shows the generated model, `anthropic.claude-sonnet-4-5-...`), choose **Bedrock** in the provider list, and search for and select:
 ```text
 anthropic.claude-haiku-4-5-20251001-v1:0
 ```
 2. Click into the **System** message, select all of its text, and delete it.
-3. With the empty System message focused, click **Load snippet** and choose **Brand voice**.
+3. With the empty System message focused, click **Add snippet** in the toolbar above the message and choose **Brand voice**.
 4. On a new line below the snippet chip, paste:
 ```text
 Score the response on a scale of 0.0 to 1.0:
@@ -88,10 +88,10 @@ Response to evaluate:
 
 # Fix the name and the direction
 
-The generator named the config from your description and may have guessed that a lower score is better. Both live in the right-hand panel.
+The generator named the config from your description and picked a scoring direction for you. Both live in the right-hand panel.
 
 1. Next to **Name**, click the pencil icon, enter `Otto Brand Voice Judge`, and save.
-2. Next to **Desired direction**, click the pencil icon, choose **Higher is better**, and click the check mark to save. A 1.0 from this judge means Otto is fully on-brand.
+2. Check **Desired direction**. It should already read **Higher is better**; if it doesn't, click the pencil icon, choose **Higher is better**, and click the check mark to save. A 1.0 from this judge means Otto is fully on-brand.
 3. Leave **Event key** as `$ld:ai:judge:otto-brand-voice-judge`. That is the metric key LaunchDarkly records judge scores under.
 
 # Confirm the judge is on
@@ -107,9 +107,9 @@ Generated judges come up enabled in every environment, but it's worth confirming
 
 Otto's main Config doesn't know about this judge yet. Attach it to both variations so LaunchDarkly samples Otto's responses through it.
 
-1. Navigate to **Configs** → **Otto Assistant**.
+1. In the left-hand navigation, click **Agents**, then open **Otto Assistant**.
 2. For both **Otto (Born)** and **Otto (Premium)** (expand the variation if it's collapsed):
-  a. Below the prompt, click **+ Add judges**.
+  a. Below the prompt, click **Add judges**.
   b. Check **Otto Brand Voice Judge** and click **Add 1 judge**.
   c. In the **Judges** table, set its **Sampling percentage** to **25**.
 3. Click **Review and save**, then **Save changes**.
